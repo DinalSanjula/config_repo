@@ -10,6 +10,20 @@ spring:
           issuer_uri: http://localhost:9001/realms/gem-trading
   cloud:
     gateway:
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:4200"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+            
       discovery:
         locator:
           enabled: true
